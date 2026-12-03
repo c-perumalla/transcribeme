@@ -154,10 +154,12 @@ Point it at a folder and every audio and video file in it is transcribed, one
 at a time. Supported types include mp3, m4a, wav, flac, ogg, mp4, mov, mkv,
 avi, webm and wmv. Video files just have their first audio track extracted.
 
-**From the web app:** use the **Folder** tab. Paste a path, tick *Include
-subfolders* if you want them, and start. A table shows each file's status,
-current stage and progress, along with overall progress, audio processed and
-an ETA. Every file also becomes a normal session in the list.
+**From the web app:** use the **Folder** tab. Click **Browse…** to pick the
+folder from an Explorer/Finder window, tick *Include subfolders* if you want
+them, and start. A table shows each file's status, current stage and
+progress, along with overall progress, audio processed and an ETA. Every file
+also becomes a normal session in the list. Summarizing is opt-in — pick a
+skill only if you want notes generated (it costs a Claude API call per file).
 
 **From the command line:**
 

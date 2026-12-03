@@ -16,8 +16,8 @@ from sse_starlette.sse import EventSourceResponse
 
 from pydantic import BaseModel
 
-from . import (audio, batch, capture, config, db, delivery, devices, events,
-               formats, jobs, live, skills, worker)
+from . import (audio, batch, capture, config, db, delivery, devices, dialogs,
+               events, formats, jobs, live, skills, worker)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -160,6 +160,16 @@ def _process_upload(session_id: str, source: Path, skill_id: str | None,
     if audio.is_video(source):
         source.unlink(missing_ok=True)
     jobs.process(session_id, wav, skill_id=skill_id, num_speakers=num_speakers)
+
+
+@app.post("/api/browse-folder")
+def api_browse_folder():
+    # Plain `def`: this blocks on a native dialog until the user picks or
+    # cancels, so it runs in FastAPI's thread pool rather than on the event loop.
+    try:
+        return {"folder": dialogs.pick_folder()}
+    except dialogs.DialogError as exc:
+        raise HTTPException(400, str(exc)) from exc
 
 
 # --- Folder batches -------------------------------------------------------

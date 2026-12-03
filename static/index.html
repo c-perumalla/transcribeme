@@ -43,7 +43,12 @@
     </div>
 
     <div id="tab-folder" class="tabpane" hidden>
-      <label>Folder path <input id="batch-folder" placeholder="D:\Recordings  or  ~/Movies/calls"></label>
+      <label>Folder
+        <span class="row">
+          <input id="batch-folder" placeholder="Paste a folder path or click Browse…">
+          <button id="btn-browse-folder" type="button">Browse…</button>
+        </span>
+      </label>
       <label class="check"><input type="checkbox" id="batch-recursive"> Include subfolders</label>
       <label>Skill <select id="batch-skill"></select></label>
       <label>Known speaker count <input type="number" id="batch-speakers" min="1" max="20" placeholder="auto"></label>

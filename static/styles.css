@@ -51,6 +51,7 @@ button.ghost { border-color: transparent; color: var(--muted); }
 button.small { font-size: 12px; padding: 3px 8px; }
 button:disabled { opacity: .5; cursor: not-allowed; }
 .row { display: flex; align-items: center; gap: 10px; }
+.row input, .row select { flex: 1; width: auto; }
 .tabs { display: flex; gap: 4px; margin-bottom: 14px; }
 .tab {
   border: none; background: none; color: var(--muted);

@@ -92,6 +92,7 @@ async function init() {
   $("btn-delete").onclick = deleteSession;
   $("btn-rename").onclick = renameSpeakers;
   $("btn-batch").onclick = startBatch;
+  $("btn-browse-folder").onclick = browseFolder;
   $("btn-batch-cancel").onclick = cancelBatch;
   $("btn-batch-close").onclick = () => { $("batch").hidden = true; stopBatchPolling(); };
 
@@ -117,9 +118,10 @@ async function loadSkills() {
       const sel = $(id);
       sel.innerHTML = skills.map((s) => `<option value="${s.id}">${s.name}</option>`).join("")
         || '<option value="">No skills found</option>';
+      // Summarizing costs an API call and needs Claude credentials, so it's
+      // opt-in everywhere rather than running by default.
+      sel.insertAdjacentHTML("afterbegin", '<option value="" selected>No summary</option>');
     }
-    // Summaries cost an API call per file, so a batch defaults to none.
-    $("batch-skill").insertAdjacentHTML("afterbegin", '<option value="" selected>No summary</option>');
   } catch (e) { console.error(e); }
 }
 
@@ -337,6 +339,7 @@ function connectStream(id) {
 
 async function resummarize() {
   if (!state.current) return;
+  if (!$("detail-skill").value) { alert("Choose a skill first."); return; }
   $("btn-resummarize").disabled = true;
   try {
     const body = new FormData();
@@ -382,9 +385,21 @@ async function renameSpeakers() {
 
 // --- folder batch ---------------------------------------------------------
 
+async function browseFolder() {
+  $("btn-browse-folder").disabled = true;
+  try {
+    const { folder } = await api("/api/browse-folder", { method: "POST" });
+    if (folder) $("batch-folder").value = folder;
+  } catch (e) {
+    alert(`Could not open the folder picker: ${e.message}`);
+  } finally {
+    $("btn-browse-folder").disabled = false;
+  }
+}
+
 async function startBatch() {
   const folder = $("batch-folder").value.trim();
-  if (!folder) { alert("Enter a folder path."); return; }
+  if (!folder) { alert("Choose a folder first."); return; }
   $("btn-batch").disabled = true;
   try {
     const data = await api("/api/batches", {
